@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. The brief's secondary grey (#85877F) and muted green (#92977B)
+ * are too light for text on the paper background, so text and buttons use darker
+ * shades (all 4.5:1 or better) and the originals are kept for decoration.
+ */
+@theme {
+  --color-paper: #f8f8f4;
+  --color-surface: #ffffff;
+  --color-ink: #292b27;
+  --color-soft: #65675f;
+  --color-sage: #92977b;
+  --color-moss: #5c6347;
+  --color-moss-deep: #484e37;
+  --color-tint: #eef0e8;
+  --color-line: #e8e8e1;
+  --color-field: #86887c;
+  --color-danger: #9a3f31;
+  --color-danger-tint: #f7ebe7;
+
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-soft: 0.875rem;
+  --radius-panel: 1.25rem;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-width: 320px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 2px;
+  }
+
+  /* Fields already have a border: recolour it instead of drawing a second ring. */
+  input.field:focus-visible,
+  textarea.field:focus-visible,
+  select.field:focus-visible {
+    border-color: var(--color-moss);
+    outline-offset: -1px;
+  }
+
+  /* Headings receive focus on navigation for screen readers; no ring needed. */
+  h1[tabindex='-1']:focus {
+    outline: none;
+  }
+
+  button:not(:disabled),
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors disabled:opacity-60;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-moss text-white hover:bg-moss-deep;
+  }
+  .btn-quiet {
+    @apply btn border-line bg-surface text-ink hover:bg-tint border;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:brightness-90;
+  }
+  .icon-btn {
+    @apply text-soft hover:bg-tint hover:text-ink inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors disabled:pointer-events-none disabled:opacity-35;
+  }
+  .field {
+    @apply border-field bg-surface rounded-soft w-full border px-3.5 py-2.5 text-base;
+  }
+  .text-link {
+    @apply text-moss hover:text-moss-deep font-semibold underline decoration-1 underline-offset-4;
+  }
+  .eyebrow {
+    @apply text-soft text-xs font-semibold tracking-[0.14em] uppercase;
+  }
+  .section-title {
+    @apply text-lg font-semibold tracking-tight;
+  }
+}
+
+dialog.sheet {
+  margin: auto;
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+dialog.sheet::backdrop {
+  background: rgb(41 43 39 / 0.4);
+}
+
+/* On phones the dialog becomes a bottom sheet, close to the thumb. */
+@media (max-width: 639px) {
+  dialog.sheet {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+    border-width: 1px 0 0;
+  }
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.rise {
+  animation: rise 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

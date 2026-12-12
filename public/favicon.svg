@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#5C6347"/>
+  <!-- a small sprout: little things grow -->
+  <g fill="none" stroke="#F8F8F4" stroke-width="28" stroke-linecap="round">
+    <path d="M256 388V252"/>
+  </g>
+  <path d="M256 268C256 196 204 156 128 160C128 234 180 276 256 268Z" fill="#F8F8F4"/>
+  <path d="M256 236C256 172 302 128 378 128C380 198 332 242 256 236Z" fill="#C9CDB6"/>
+</svg>

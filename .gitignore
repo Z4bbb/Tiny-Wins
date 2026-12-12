@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+test-results/
+playwright-report/
+.vercel/
+*.log
+.env*
+# Personal journal backups should never end up in a repository.
+tiny-wins-backup-*.json
